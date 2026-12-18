@@ -1,0 +1,26 @@
+"use client";
+
+import { useActionState } from "react";
+import { Button } from "@/components/ui/button";
+import { loginAction } from "@/lib/auth-actions";
+import type { AuthFormState } from "@/lib/auth-form-state";
+import { Field } from "./field";
+
+export function LoginForm() {
+  const [state, action, pending] = useActionState<AuthFormState, FormData>(loginAction, {});
+
+  return (
+    <form action={action} className="grid gap-4" noValidate>
+      {state.message && (
+        <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {state.message}
+        </p>
+      )}
+      <Field label="E-mail" name="email" type="email" autoComplete="email" defaultValue={state.values?.email} error={state.fieldErrors?.email?.[0]} />
+      <Field label="Senha" name="password" type="password" autoComplete="current-password" error={state.fieldErrors?.password?.[0]} />
+      <Button type="submit" disabled={pending}>
+        {pending ? "Entrando…" : "Entrar"}
+      </Button>
+    </form>
+  );
+}

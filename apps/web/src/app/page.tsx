@@ -1,14 +1,19 @@
-import { levels } from "@stackmap/shared";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-8 text-center">
       <h1 className="text-4xl font-semibold tracking-tight">Stackmap</h1>
-      <p className="max-w-md text-muted-foreground">
-        Mapeie seu stack e mostre seu nível em cada tecnologia.
-      </p>
-      {/* prova de que o pacote compartilhado funciona no web; sai na etapa de design */}
-      <p className="text-sm text-muted-foreground">Níveis: {levels.join(" · ")}</p>
+      <p className="max-w-md text-muted-foreground">Mapeie seu stack e mostre seu nível em cada tecnologia.</p>
+      <div className="flex gap-3">
+        <Link href="/cadastro" className={buttonVariants({ size: "lg" })}>
+          Criar conta
+        </Link>
+        <Link href="/login" className={buttonVariants({ variant: "outline", size: "lg" })}>
+          Entrar
+        </Link>
+      </div>
     </main>
   );
 }
