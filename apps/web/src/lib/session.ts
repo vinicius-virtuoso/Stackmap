@@ -8,7 +8,13 @@ import { ACCESS_COOKIE } from "./session-cookies";
 
 // Camada de acesso: toda página protegida chama isto. Lê o cookie, pergunta à API quem é e devolve um objeto enxuto.
 // Precisa ficar dentro de <Suspense>: ler cookies() é acesso em tempo de requisição.
-export const requireUser = cache(async (): Promise<PublicUser> => {
+export async function requireToken(): Promise<string> {
+  const token = (await cookies()).get(ACCESS_COOKIE)?.value;
+  if (!token) redirect("/login");
+  return token;
+}
+
+export const requireUser =cache(async (): Promise<PublicUser> => {
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
   if (!token) redirect("/login");
 

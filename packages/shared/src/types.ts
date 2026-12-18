@@ -1,4 +1,5 @@
 // Formatos que a API devolve e o BFF consome
+import type { Category, Level } from "./enums";
 
 export type PublicUser = {
   id: string;
@@ -18,4 +19,14 @@ export type AuthSession = {
   refreshTokenExpiresIn: number;
 };
 
-export type ApiError = { code: string; message: string; details?: unknown };
+export type Technology = { id: string; name: string; slug: string; category: Category; icon: string | null };
+
+export type UserTech = {
+  id: string;
+  level: Level;
+  yearsExperience: number;
+  position: number;
+  technology: Technology;
+};
+
+export type ApiError= { code: string; message: string; details?: unknown };

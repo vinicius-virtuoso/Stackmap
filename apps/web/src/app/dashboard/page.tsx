@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Logo } from "@/components/auth/auth-shell";
+import { TechsPanel } from "@/components/dashboard/techs-panel";
 import { Button } from "@/components/ui/button";
 import { logoutAction } from "@/lib/auth-actions";
 import { requireUser } from "@/lib/session";
@@ -22,6 +23,7 @@ export default function DashboardPage() {
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-6 py-12">
         <Suspense fallback={<p role="status">Carregando…</p>}>
           <Welcome />
+          <TechsPanel />
         </Suspense>
       </main>
     </>
@@ -35,7 +37,6 @@ async function Welcome() {
     <>
       <div className="grid gap-2">
         <h1 className="text-4xl font-medium tracking-tight">Olá, {user.name}</h1>
-        <p className="text-muted-foreground">As suas tecnologias aparecem aqui na próxima etapa.</p>
       </div>
       <section aria-labelledby="link-h" className="grid gap-3 border bg-card p-6">
         <h2 id="link-h" className="text-sm text-muted-foreground">
