@@ -10,6 +10,9 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const schema = z.object({
   DATABASE_URL: z.url(),
   PORT: z.coerce.number().int().positive().default(3001),
+  JWT_ACCESS_SECRET: z.string().min(32, "use pelo menos 32 caracteres"),
+  // tentativas por minuto e por IP em login, cadastro e refresh
+  AUTH_RATE_LIMIT: z.coerce.number().int().positive().default(10),
 });
 
 export const env = schema.parse(process.env);

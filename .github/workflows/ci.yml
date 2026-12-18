@@ -8,6 +8,19 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: stackmap
+          POSTGRES_PASSWORD: stackmap
+          POSTGRES_DB: stackmap_test
+        ports: ["5434:5432"]
+        options: >-
+          --health-cmd "pg_isready -U stackmap"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4 # versão vem do campo packageManager
@@ -19,4 +32,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
+      - run: pnpm --filter @stackmap/api test:int
+        env:
+          TEST_DATABASE_URL: postgres://stackmap:stackmap@localhost:5434/stackmap_test
       - run: pnpm build
