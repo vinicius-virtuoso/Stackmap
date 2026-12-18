@@ -29,4 +29,12 @@ export type UserTech = {
   technology: Technology;
 };
 
-export type ApiError= { code: string; message: string; details?: unknown };
+export type PublicProfile = {
+  name: string;
+  slug: string;
+  bio: string;
+  avatarUrl: string | null;
+  technologies: Omit<UserTech, "id">[];
+};
+
+export type ApiError = { code: string; message: string; details?: unknown };
