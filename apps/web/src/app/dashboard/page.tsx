@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Logo } from "@/components/auth/auth-shell";
+import { ProfileForm } from "@/components/dashboard/profile-form";
 import { TechsPanel } from "@/components/dashboard/techs-panel";
 import { Button } from "@/components/ui/button";
 import { logoutAction } from "@/lib/auth-actions";
@@ -45,6 +46,12 @@ async function Welcome() {
         <p className="font-mono text-lg">
           stackmap.app/u/<span className="text-primary">{user.slug}</span>
         </p>
+      </section>
+      <section aria-labelledby="perfil-h" className="grid gap-4">
+        <h2 id="perfil-h" className="text-2xl font-medium tracking-tight">
+          Dados do perfil
+        </h2>
+        <ProfileForm user={user} />
       </section>
     </>
   );
