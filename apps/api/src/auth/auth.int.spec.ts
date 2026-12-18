@@ -1,23 +1,10 @@
-import { resolve } from "node:path";
 import type { INestApplication } from "@nestjs/common";
-import { Test } from "@nestjs/testing";
 import { eq, sql } from "drizzle-orm";
-import { migrate } from "drizzle-orm/node-postgres/migrator";
 import request from "supertest";
-import { DB, type Db } from "../database/db.js";
+import type { Db } from "../database/db.js";
 import { refreshTokens } from "../database/schema.js";
+import { createTestApp, resetUsers } from "../testing/test-app.js";
 import { hashToken } from "./tokens.js";
-
-// Integração com PostgreSQL real: docker compose --profile test up -d db-test
-process.env.DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? "postgres://stackmap:stackmap@localhost:5434/stackmap_test";
-process.env.JWT_ACCESS_SECRET ??= "segredo-de-teste-segredo-de-teste-123456";
-process.env.AUTH_RATE_LIMIT = "1000";
-
-// o beforeEach apaga tabelas: nunca rodar contra um banco que não seja de teste
-if (!new URL(process.env.DATABASE_URL).pathname.endsWith("_test")) {
-  throw new Error("DATABASE_URL de teste deve apontar para um banco terminado em _test");
-}
 
 const creds = { name: "Vinícius Virtuoso", email: "vini@example.com", password: "senha-forte-123" };
 
@@ -29,19 +16,12 @@ describe("auth (integração)", () => {
   const refresh = (refreshToken: string) => http().post("/auth/refresh").send({ refreshToken });
 
   beforeAll(async () => {
-    const { AppModule } = await import("../app.module.js");
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = moduleRef.createNestApplication();
-    await app.init();
-    db = app.get<Db>(DB);
-    await migrate(db, { migrationsFolder: resolve(process.cwd(), "drizzle") });
+    ({ app, db } = await createTestApp());
   });
 
   afterAll(() => app.close());
 
-  beforeEach(async () => {
-    await db.execute(sql`truncate table users restart identity cascade`);
-  });
+  beforeEach(() => resetUsers(db));
 
   describe("cadastro", () => {
     it("cria a conta, devolve tokens e nunca o hash da senha", async () => {

@@ -9,9 +9,10 @@
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathIgnorePatterns=int.spec",
-    "test:int": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPatterns=int.spec",
+    "test:int": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testPathPatterns=int.spec",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "nest build && node dist/database/seed.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.7.2",

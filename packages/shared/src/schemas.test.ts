@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loginSchema, registerSchema, slugSchema } from "./schemas";
+import { loginSchema, registerSchema, slugSchema, updateUserTechSchema } from "./schemas";
 
 describe("schemas", () => {
   it("normaliza o e-mail", () => {
@@ -10,6 +10,11 @@ describe("schemas", () => {
   it("rejeita senha curta no cadastro", () => {
     const r = registerSchema.safeParse({ name: "Vini", email: "a@b.com", password: "1234567" });
     expect(r.success).toBe(false);
+  });
+
+  it("atualização parcial de tech não inventa valores para campos ausentes", () => {
+    expect(updateUserTechSchema.parse({})).toEqual({});
+    expect(updateUserTechSchema.parse({ level: "basic" })).toEqual({ level: "basic" });
   });
 
   it("valida slug", () => {
