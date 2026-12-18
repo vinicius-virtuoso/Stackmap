@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Logo } from "@/components/auth/auth-shell";
 import { Button } from "@/components/ui/button";
 import { logoutAction } from "@/lib/auth-actions";
 import { requireUser } from "@/lib/session";
@@ -7,11 +8,23 @@ export const metadata = { title: "Painel · Stackmap" };
 
 export default function DashboardPage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-6">
-      <Suspense fallback={<p role="status">Carregando…</p>}>
-        <Welcome />
-      </Suspense>
-    </main>
+    <>
+      <header className="border-b bg-background">
+        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6">
+          <Logo />
+          <form action={logoutAction}>
+            <Button type="submit" variant="outline">
+              Sair
+            </Button>
+          </form>
+        </div>
+      </header>
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 p-6 py-12">
+        <Suspense fallback={<p role="status">Carregando…</p>}>
+          <Welcome />
+        </Suspense>
+      </main>
+    </>
   );
 }
 
@@ -20,17 +33,18 @@ async function Welcome() {
   const user = await requireUser();
   return (
     <>
-      <header className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Olá, {user.name}</h1>
-        <form action={logoutAction}>
-          <Button type="submit" variant="outline">
-            Sair
-          </Button>
-        </form>
-      </header>
-      <p className="text-muted-foreground">
-        Seu perfil público será <span className="font-mono text-foreground">/u/{user.slug}</span>. As suas tecnologias aparecem aqui na próxima etapa.
-      </p>
+      <div className="grid gap-2">
+        <h1 className="text-4xl font-medium tracking-tight">Olá, {user.name}</h1>
+        <p className="text-muted-foreground">As suas tecnologias aparecem aqui na próxima etapa.</p>
+      </div>
+      <section aria-labelledby="link-h" className="grid gap-3 border bg-card p-6">
+        <h2 id="link-h" className="text-sm text-muted-foreground">
+          Endereço do seu perfil público
+        </h2>
+        <p className="font-mono text-lg">
+          stackmap.app/u/<span className="text-primary">{user.slug}</span>
+        </p>
+      </section>
     </>
   );
 }
