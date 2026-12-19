@@ -47,7 +47,7 @@ export function AddTechForm({ available }: { available: Technology[] }) {
         <Label htmlFor="yearsExperience">Anos</Label>
         <input id="yearsExperience" name="yearsExperience" type="number" min={0} max={50} defaultValue={0} className={`${selectClass} w-20`} />
       </div>
-      <Button type="submit" size="lg" disabled={pending}>
+      <Button type="submit" size="lg" className="max-sm:h-11" disabled={pending}>
         {pending ? "Adicionando…" : "Adicionar tecnologia"}
       </Button>
       {state.error && (

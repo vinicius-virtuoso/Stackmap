@@ -61,6 +61,7 @@ export function TechRow({ tech, first, last }: Props) {
               type="submit"
               variant="outline"
               size="icon"
+              className="max-sm:size-11"
               disabled={direction === "up" ? first : last}
               aria-label={`Mover ${name} para ${direction === "up" ? "cima" : "baixo"}`}
             >
@@ -70,7 +71,7 @@ export function TechRow({ tech, first, last }: Props) {
         ))}
         <form action={removeTechAction}>
           <input type="hidden" name="id" value={tech.id} />
-          <Button type="submit" variant="destructive" aria-label={`Remover ${name}`}>
+          <Button type="submit" variant="destructive" className="max-sm:h-11" aria-label={`Remover ${name}`}>
             Remover
           </Button>
         </form>

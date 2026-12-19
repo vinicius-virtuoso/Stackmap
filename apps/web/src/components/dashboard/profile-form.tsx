@@ -37,7 +37,7 @@ export function ProfileForm({ user }: { user: PublicUser }) {
         Perfil público (qualquer pessoa com o link pode ver)
       </label>
       <div className="flex items-center gap-4">
-        <Button type="submit" size="lg" disabled={pending}>
+        <Button type="submit" size="lg" className="max-sm:h-11" disabled={pending}>
           {pending ? "Salvando…" : "Salvar perfil"}
         </Button>
         {state.saved && !pending && <p role="status" className="text-sm text-muted-foreground">Salvo.</p>}

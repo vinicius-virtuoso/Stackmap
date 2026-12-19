@@ -40,9 +40,12 @@ export function LevelLegend() {
   );
 }
 
-export function TileGrid({ children, intro = false, className = "" }: { children: ReactNode; intro?: boolean; className?: string }) {
+type GridProps = { children: ReactNode; intro?: boolean; large?: boolean; className?: string };
+
+export function TileGrid({ children, intro = false, large = false, className = "" }: GridProps) {
+  const cols = large ? "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] sm:gap-3" : "grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))]";
   return (
-    <ul className={`grid grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))] gap-2 ${intro ? "tiles-intro" : ""} ${className}`}>
+    <ul className={`grid gap-2 ${cols} ${intro ? "tiles-intro" : ""} ${className}`}>
       {children}
     </ul>
   );

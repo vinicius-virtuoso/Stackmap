@@ -48,7 +48,7 @@ async function Profile({ params }: { params: Promise<{ slug: string }> }) {
         <p className="border border-dashed p-6 text-center text-muted-foreground">Nenhuma tecnologia no perfil ainda.</p>
       ) : (
         <>
-          <TileGrid intro>
+          <TileGrid intro large>
             {p.technologies.map((t, i) => (
               <TechTile
                 key={t.technology.id}

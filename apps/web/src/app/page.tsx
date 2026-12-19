@@ -36,10 +36,10 @@ export default function Home() {
       <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-6">
         <Logo />
         <nav aria-label="Principal" className="flex items-center gap-2 text-sm sm:gap-5">
-          <Link href="/docs" className="px-2 py-2 underline-offset-4 hover:underline">
+          <Link href="/docs" className="hidden px-2 py-3 underline-offset-4 hover:underline sm:inline">
             API
           </Link>
-          <Link href="/login" className="px-2 py-2 underline-offset-4 hover:underline">
+          <Link href="/login" className="px-2 py-3 underline-offset-4 hover:underline">
             Entrar
           </Link>
           <Link href="/cadastro" className={buttonVariants({ size: "lg" })}>
