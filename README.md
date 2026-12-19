@@ -7,6 +7,8 @@
 Cada tecnologia é um chip na sua placa: a categoria na cor, o nível no sinal.
 Um endereço público para mostrar tudo.
 
+**[Ver no ar: stackmap-rouge.vercel.app](https://stackmap-rouge.vercel.app)**
+
 [![CI](https://github.com/vinicius-virtuoso/stackmap/actions/workflows/ci.yml/badge.svg)](https://github.com/vinicius-virtuoso/stackmap/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![NestJS](https://img.shields.io/badge/NestJS-12-E0234E?logo=nestjs&logoColor=white)
