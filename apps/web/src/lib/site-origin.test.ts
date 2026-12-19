@@ -3,8 +3,8 @@ import { resolveOrigin } from "./site-origin";
 
 describe("resolveOrigin", () => {
   it("usa o domínio da hospedagem com https", () => {
-    expect(resolveOrigin("stackmap.shardweb.app", null)).toEqual({ host: "stackmap.shardweb.app", origin: "https://stackmap.shardweb.app" });
-    expect(resolveOrigin("stackmap.shardweb.app", "https")).toEqual({ host: "stackmap.shardweb.app", origin: "https://stackmap.shardweb.app" });
+    expect(resolveOrigin("stackmap.vercel.app", null)).toEqual({ host: "stackmap.vercel.app", origin: "https://stackmap.vercel.app" });
+    expect(resolveOrigin("stackmap.vercel.app", "https")).toEqual({ host: "stackmap.vercel.app", origin: "https://stackmap.vercel.app" });
   });
 
   it("localhost sem cabeçalho de protocolo usa http, com a porta", () => {

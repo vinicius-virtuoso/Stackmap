@@ -1,4 +1,4 @@
-# Blueprint da Render: a API (Nest). Web na Vercel, banco no Neon (veja deploy/README-gratis.md).
+# Blueprint da Render: a API (Nest). Web na Vercel, banco no Neon.
 services:
   - type: web
     name: stackmap-api
