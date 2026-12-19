@@ -135,7 +135,7 @@ function Code({ label, children }: { label: string; children: string }) {
   return (
     <figure className="grid gap-1.5">
       <figcaption className="text-sm text-muted-foreground">{label}</figcaption>
-      <pre tabIndex={0} className="overflow-x-auto bg-foreground p-4 font-mono text-sm text-background">
+      <pre tabIndex={0} className="overflow-x-auto border bg-card p-4 font-mono text-sm">
         <code>{children}</code>
       </pre>
     </figure>

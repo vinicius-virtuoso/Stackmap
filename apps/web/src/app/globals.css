@@ -49,25 +49,25 @@
 }
 
 :root {
-  /* líquen claro, tinta verde-abeto; o azul só aparece no foco */
-  --background: #f1f4ee;
-  --foreground: #15221c;
-  --card: #fbfcf9;
-  --card-foreground: #15221c;
-  --popover: #fbfcf9;
-  --popover-foreground: #15221c;
-  --primary: #15221c;
-  --primary-foreground: #f1f4ee;
-  --secondary: #e3e8df;
-  --secondary-foreground: #15221c;
-  --muted: #e3e8df;
-  --muted-foreground: #4f5f55;
-  --accent: #e3e8df;
-  --accent-foreground: #15221c;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: rgb(21 34 28 / 16%);
-  --input: rgb(21 34 28 / 30%);
-  --ring: #2f6fed;
+  /* tema escuro: verde-abeto quase preto, texto cor de líquen; o azul só aparece no foco */
+  --background: #0f1713;
+  --foreground: #e9efe6;
+  --card: #16211b;
+  --card-foreground: #e9efe6;
+  --popover: #16211b;
+  --popover-foreground: #e9efe6;
+  --primary: #e9efe6;
+  --primary-foreground: #0f1713;
+  --secondary: #1c2a22;
+  --secondary-foreground: #e9efe6;
+  --muted: #1c2a22;
+  --muted-foreground: #9db0a3;
+  --accent: #1c2a22;
+  --accent-foreground: #e9efe6;
+  --destructive: #ff7a70;
+  --border: rgb(233 239 230 / 16%);
+  --input: rgb(233 239 230 / 32%);
+  --ring: #7fa8ff;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -83,13 +83,14 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /* uma cor por categoria: a tinta escura passa de 7:1 sobre todas */
-  --c-frontend: #ff8a6b;
-  --c-backend: #7fa8ff;
-  --c-database: #ffc94d;
-  --c-devops: #5fd3b0;
-  --c-mobile: #ff8fb8;
-  --c-other: #c9cec2;
+  /* uma cor por categoria */
+  --c-frontend: #c2452a;
+  --c-backend: #3b5fd0;
+  --c-database: #946a00;
+  --c-devops: #167a5d;
+  --c-mobile: #c23a78;
+  --c-other: #6e7a70;
+  color-scheme: dark;
 }
 
 .dark {
