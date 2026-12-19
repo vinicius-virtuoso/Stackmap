@@ -20,7 +20,7 @@ export async function TechsPanel() {
   return (
     <section aria-labelledby="techs-h" className="grid gap-6">
       <div className="grid gap-1">
-        <h2 id="techs-h" className="text-2xl font-bold tracking-tight">
+        <h2 id="techs-h" className="display text-2xl">
           Tecnologias do perfil
         </h2>
         <p className="text-muted-foreground">Elas aparecem no seu perfil público, na ordem abaixo.</p>
@@ -34,8 +34,8 @@ export async function TechsPanel() {
         <div className="grid gap-3">
           <p className="text-sm text-muted-foreground">Assim o seu perfil aparece:</p>
           <TileGrid>
-            {mine.data.map((t, i) => (
-              <TechTile key={t.id} name={t.technology.name} category={t.technology.category} level={t.level} years={t.yearsExperience} index={i} />
+            {mine.data.map((t) => (
+              <TechTile key={t.id} name={t.technology.name} category={t.technology.category} level={t.level} years={t.yearsExperience} />
             ))}
           </TileGrid>
           <LevelLegend />

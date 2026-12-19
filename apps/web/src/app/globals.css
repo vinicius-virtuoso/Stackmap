@@ -7,22 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-heading: var(--font-display), system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -49,101 +36,54 @@
 }
 
 :root {
-  /* tema escuro: verde-abeto quase preto, texto cor de líquen; o azul só aparece no foco */
-  --background: #0f1713;
-  --foreground: #e9efe6;
-  --card: #16211b;
-  --card-foreground: #e9efe6;
-  --popover: #16211b;
-  --popover-foreground: #e9efe6;
-  --primary: #e9efe6;
-  --primary-foreground: #0f1713;
-  --secondary: #1c2a22;
-  --secondary-foreground: #e9efe6;
-  --muted: #1c2a22;
-  --muted-foreground: #9db0a3;
-  --accent: #1c2a22;
-  --accent-foreground: #e9efe6;
+  /* Circuito: azul-grafite, linhas finas, ciano no destaque; uma cor por categoria */
+  --background: #070b14;
+  --foreground: #e6edf7;
+  --card: #0d1524;
+  --card-foreground: #e6edf7;
+  --popover: #0d1524;
+  --popover-foreground: #e6edf7;
+  --primary: #4cc9ff;
+  --primary-foreground: #04101a;
+  --secondary: #101b2e;
+  --secondary-foreground: #e6edf7;
+  --muted: #101b2e;
+  --muted-foreground: #8697b4;
+  --accent: #101b2e;
+  --accent-foreground: #e6edf7;
   --destructive: #ff7a70;
-  --border: rgb(233 239 230 / 16%);
-  --input: rgb(233 239 230 / 32%);
-  --ring: #7fa8ff;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.375rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --line: #1e2b44;
+  --border: #22304d;
+  --input: #34466a;
+  --ring: #4cc9ff;
+  --radius: 0.5rem;
 
-  /* uma cor por categoria */
-  --c-frontend: #c2452a;
-  --c-backend: #3b5fd0;
-  --c-database: #946a00;
-  --c-devops: #167a5d;
-  --c-mobile: #c23a78;
-  --c-other: #6e7a70;
+  --c-frontend: #ff7a59;
+  --c-backend: #4cc9ff;
+  --c-database: #f5c84b;
+  --c-devops: #5cf2b0;
+  --c-mobile: #ff6fb1;
+  --c-other: #9aa7bd;
+
   color-scheme: dark;
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
   }
-}
-
-/* Bloco de tecnologia: a categoria dá a cor, o nível dá o quanto está preenchido */
-@property --fill {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
+  body {
+    @apply text-foreground;
+    background:
+      radial-gradient(1200px 600px at 75% 30%, rgb(76 201 255 / 8%), transparent 70%),
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 36px 36px,
+      var(--background);
+    background-blend-mode: normal, soft-light, soft-light, normal;
+  }
 }
 
 @layer components {
@@ -155,73 +95,146 @@
   [data-c="other"] { --c: var(--c-other); }
 
   .display {
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
   }
 
-  .tile {
-    --fill: 0%;
+  /* Chip de tecnologia: a borda é a categoria, as barras de sinal são o nível */
+  .chip {
     position: relative;
-    display: flex;
-    aspect-ratio: 1;
+    display: grid;
     min-width: 0;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-    padding: 0.4rem 0.5rem;
-    border: 1.5px solid var(--foreground);
-    border-radius: var(--radius-md);
-    background: linear-gradient(to top, var(--c, var(--c-other)) var(--fill), transparent var(--fill));
-    color: var(--foreground);
+    aspect-ratio: 124 / 76;
+    align-content: space-between;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--c, var(--c-other));
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 0 22px -8px var(--c, var(--c-other));
   }
-  .tile[data-l="learning"] { border-style: dashed; --fill: 0%; }
-  .tile[data-l="basic"] { --fill: 34%; }
-  .tile[data-l="intermediate"] { --fill: 67%; }
-  .tile[data-l="advanced"] { --fill: 100%; }
-
-  .tile-dot {
+  .chip[data-l="learning"] { border-style: dashed; }
+  /* pinos de ligação nas laterais */
+  .chip::before,
+  .chip::after {
+    content: "";
     position: absolute;
-    top: 0.45rem;
-    left: 0.45rem;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 50%;
     background: var(--c, var(--c-other));
-    box-shadow: 0 0 0 1.5px var(--foreground);
   }
-  .tile-years {
-    position: absolute;
-    top: 0.35rem;
-    right: 0.5rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-  }
-  .tile-sym {
-    font-stretch: 125%;
-    font-weight: 800;
-    font-size: clamp(1.25rem, 3.2vw, 2rem);
+  .chip::before { left: -4px; }
+  .chip::after { right: -4px; }
+
+  .chip-sym {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.03em;
   }
-  .tile-name {
+  .chip-years {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.7rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+  }
+  .chip-foot {
+    display: flex;
+    min-width: 0;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .chip-name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.7rem;
-    font-weight: 500;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    color: var(--muted-foreground);
   }
 
-  /* único movimento da página: os blocos enchem uma vez ao carregar */
-  @keyframes fill-up {
-    from { --fill: 0%; }
+  .bars {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    gap: 2px;
   }
-  .tiles-intro .tile {
-    animation: fill-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 45ms);
+  .bars i {
+    display: block;
+    width: 4px;
+    border-radius: 1px;
+    background: var(--line);
+  }
+  .bars i:nth-child(1) { height: 5px; }
+  .bars i:nth-child(2) { height: 8px; }
+  .bars i:nth-child(3) { height: 11px; }
+  .bars i:nth-child(4) { height: 14px; }
+  .bars i.on { background: var(--c, var(--muted-foreground)); }
+
+  /* Placa: chips ligados ao centro por trilhas. Tudo em % do contêiner, textos em cqw. */
+  .board {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 600 / 420;
+    container-type: inline-size;
+  }
+  .board svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .board .trace,
+  .board .pulse {
+    fill: none;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .board .trace { stroke: var(--line); }
+  .board .pulse {
+    stroke: var(--c-backend);
+    stroke-dasharray: 14 400;
+    stroke-dashoffset: 414;
+    animation: run 3.2s linear infinite;
+    filter: drop-shadow(0 0 4px var(--c-backend));
+  }
+  .board .chip {
+    position: absolute;
+    width: 23%;
+    padding: 1.5cqw 1.8cqw;
+  }
+  .board .chip-sym { font-size: clamp(1.2rem, 4.67cqw, 1.75rem); }
+  .board .chip-name { font-size: clamp(0.58rem, 1.83cqw, 0.7rem); }
+  .board .chip-years { top: 1.5cqw; right: 1.8cqw; font-size: clamp(0.55rem, 1.7cqw, 0.7rem); }
+  .board-me {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 22%;
+    aspect-ratio: 1;
+    place-content: center;
+    padding: 0.4rem;
+    border: 1px solid var(--c-backend);
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: 0 0 40px -8px var(--c-backend);
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes run {
+    to { stroke-dashoffset: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .tiles-intro .tile { animation: none; }
+    .board .pulse { animation: none; opacity: 0; }
   }
 }

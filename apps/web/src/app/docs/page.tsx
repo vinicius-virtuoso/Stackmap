@@ -82,7 +82,7 @@ export default function DocsPage() {
         </div>
 
         <section aria-labelledby="geral-h" className="grid gap-3">
-          <h2 id="geral-h" className="text-2xl font-bold tracking-tight">
+          <h2 id="geral-h" className="display text-2xl">
             Regras gerais
           </h2>
           <ul className="grid gap-1 text-sm">
@@ -98,7 +98,7 @@ export default function DocsPage() {
 
         {endpoints.map((e) => (
           <section key={e.id} id={e.id} aria-labelledby={`${e.id}-h`} className="grid gap-4">
-            <h2 id={`${e.id}-h`} className="text-2xl font-bold tracking-tight">
+            <h2 id={`${e.id}-h`} className="display text-2xl">
               <span className="mr-3 bg-secondary px-2 py-0.5 font-mono text-sm">GET</span>
               <span className="font-mono">{e.path}</span>
             </h2>

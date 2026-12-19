@@ -48,7 +48,7 @@ async function Welcome() {
         </p>
       </section>
       <section aria-labelledby="perfil-h" className="grid gap-4">
-        <h2 id="perfil-h" className="text-2xl font-bold tracking-tight">
+        <h2 id="perfil-h" className="display text-2xl">
           Dados do perfil
         </h2>
         <ProfileForm user={user} />
