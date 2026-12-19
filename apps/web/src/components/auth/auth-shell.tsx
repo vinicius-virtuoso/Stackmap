@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SiteHost } from "@/components/site-host";
 import { CircuitBoard } from "@/components/tech-tile";
 
 // Marca: um chip (quadrado vazado) com o núcleo cheio e um pino de cada lado
@@ -37,7 +38,7 @@ export function AuthShell({ title, lead, children }: { title: string; lead: stri
             ]}
           />
         </div>
-        <p className="font-mono text-sm text-muted-foreground">stackmap.app/u/seu-nome</p>
+        <p className="font-mono text-sm text-muted-foreground"><SiteHost />/u/seu-nome</p>
       </aside>
       <section className="flex items-center justify-center p-6 sm:p-12">
         <div className="grid w-full max-w-sm gap-8">

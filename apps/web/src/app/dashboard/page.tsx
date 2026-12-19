@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/auth/auth-shell";
 import { AvatarForm } from "@/components/dashboard/avatar-form";
+import { SiteHost } from "@/components/site-host";
 import { ProfileForm } from "@/components/dashboard/profile-form";
 import { TechsPanel } from "@/components/dashboard/techs-panel";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -46,7 +47,9 @@ async function Welcome() {
           Endereço do seu perfil público
         </h2>
         <p className="font-mono text-lg">
-          stackmap.app/u/<span className="text-primary">{user.slug}</span>
+          <Link href={`/u/${user.slug}`} className="underline-offset-4 hover:underline">
+            <SiteHost />/u/<span className="text-primary">{user.slug}</span>
+          </Link>
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/dashboard/preview" className={buttonVariants({ variant: "outline", className: "max-sm:h-11" })}>

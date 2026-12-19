@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/auth/auth-shell";
 import { CircuitBoard, LevelLegend, TechTile, TileGrid } from "@/components/tech-tile";
 import { DashboardLink, SessionSwitch } from "@/components/session-switch";
+import { SiteHost } from "@/components/site-host";
 import { buttonVariants } from "@/components/ui/button";
 import { categoryLabel } from "@/lib/labels";
 
@@ -71,7 +72,7 @@ export default function Home() {
             </div>
             <div className="mt-4 max-w-md border bg-card p-4 font-mono text-sm leading-relaxed text-muted-foreground">
               <p>
-                <span className="text-[var(--c-devops)]">$</span> <span className="text-foreground">curl stackmap.app/api/v1/profiles/seu-nome</span>
+                <span className="text-[var(--c-devops)]">$</span> <span className="text-foreground">curl <SiteHost />/api/v1/profiles/seu-nome</span>
               </p>
               <p>{`{ "name": "…", "technologies": [ … ] }`}</p>
             </div>
@@ -121,7 +122,7 @@ export default function Home() {
             Um endereço só seu
           </h2>
           <p className="font-mono text-[clamp(1.1rem,3.4vw,2.25rem)]">
-            stackmap.app/u/<span className="text-primary">seu-nome</span>
+            <SiteHost />/u/<span className="text-primary">seu-nome</span>
           </p>
           <dl className="grid gap-8 sm:grid-cols-3">
             <div className="grid gap-1">

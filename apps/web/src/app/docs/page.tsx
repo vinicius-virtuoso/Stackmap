@@ -1,11 +1,11 @@
 import { categories, levels } from "@stackmap/shared";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Logo } from "@/components/auth/auth-shell";
 import { DashboardLink, SessionSwitch } from "@/components/session-switch";
+import { siteOrigin } from "@/lib/site";
 
 export const metadata = { title: "API pública · Stackmap", description: "Leia o catálogo de tecnologias e perfis públicos do Stackmap em JSON." };
-
-const BASE = "https://stackmap.app/api/v1";
 
 type Endpoint = {
   id: string;
@@ -17,7 +17,7 @@ type Endpoint = {
   errors: [number, string][];
 };
 
-const endpoints: Endpoint[] = [
+const endpoints = (BASE: string): Endpoint[] => [
   {
     id: "technologies",
     path: "/technologies",
@@ -78,6 +78,18 @@ export default function DocsPage() {
           />
         </div>
       </header>
+      <Suspense fallback={<main className="mx-auto w-full max-w-4xl flex-1 p-6 py-12" />}>
+        <DocsBody />
+      </Suspense>
+    </>
+  );
+}
+
+// O endereço dos exemplos é o do próprio site, lido da requisição
+async function DocsBody() {
+  const { origin, host } = await siteOrigin();
+  const BASE = `${origin}/api/v1`;
+  return (
       <main className="mx-auto grid w-full max-w-4xl flex-1 gap-12 p-6 py-12">
         <div className="grid gap-3">
           <h1 className="display text-4xl">API pública</h1>
@@ -97,7 +109,7 @@ export default function DocsPage() {
               Níveis possíveis: <code className="font-mono">{levels.join(", ")}</code>.
             </li>
             <li>
-              <code className="font-mono">avatarUrl</code> é um caminho a partir de <code className="font-mono">stackmap.app</code> (WebP quadrado de 256 px) ou{" "}
+              <code className="font-mono">avatarUrl</code> é um caminho a partir de <code className="font-mono">{host}</code> (WebP quadrado de 256 px) ou{" "}
               <code className="font-mono">null</code> quando a pessoa não enviou foto.
             </li>
             <li>
@@ -106,7 +118,7 @@ export default function DocsPage() {
           </ul>
         </section>
 
-        {endpoints.map((e) => (
+        {endpoints(BASE).map((e) => (
           <section key={e.id} id={e.id} aria-labelledby={`${e.id}-h`} className="grid gap-4">
             <h2 id={`${e.id}-h`} className="display text-2xl">
               <span className="mr-3 bg-secondary px-2 py-0.5 font-mono text-sm">GET</span>
@@ -137,7 +149,6 @@ export default function DocsPage() {
           </section>
         ))}
       </main>
-    </>
   );
 }
 
