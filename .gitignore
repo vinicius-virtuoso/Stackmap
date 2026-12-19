@@ -6,3 +6,5 @@ dist
 .env.*
 !.env.example
 apps/web/.taste-skill/
+
+apps/api/data/

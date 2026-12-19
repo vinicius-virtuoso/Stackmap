@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/auth/auth-shell";
+import { AvatarForm } from "@/components/dashboard/avatar-form";
 import { ProfileForm } from "@/components/dashboard/profile-form";
 import { TechsPanel } from "@/components/dashboard/techs-panel";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -60,6 +61,7 @@ async function Welcome() {
         <h2 id="perfil-h" className="display text-2xl">
           Dados do perfil
         </h2>
+        <AvatarForm key={user.avatarUrl ?? "sem-foto"} name={user.name} avatarUrl={user.avatarUrl} />
         <ProfileForm user={user} />
       </section>
     </>

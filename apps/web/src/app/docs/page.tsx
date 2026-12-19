@@ -45,7 +45,7 @@ const endpoints: Endpoint[] = [
   "name": "Vinicius",
   "slug": "sinho-dev",
   "bio": "Dev full stack em evolução.",
-  "avatarUrl": null,
+  "avatarUrl": "/avatars/3f2c…-1766000000000.webp",
   "technologies": [
     {
       "technology": { "id": "0b1c…", "name": "Angular", "slug": "angular", "category": "frontend", "icon": "angular" },
@@ -95,6 +95,10 @@ export default function DocsPage() {
             <li>Só o método GET. Respostas em JSON, com CORS aberto.</li>
             <li>
               Níveis possíveis: <code className="font-mono">{levels.join(", ")}</code>.
+            </li>
+            <li>
+              <code className="font-mono">avatarUrl</code> é um caminho a partir de <code className="font-mono">stackmap.app</code> (WebP quadrado de 256 px) ou{" "}
+              <code className="font-mono">null</code> quando a pessoa não enviou foto.
             </li>
             <li>
               Erros vêm como <code className="font-mono">{`{ "code", "message" }`}</code>. Passou do limite de requisições: 429.

@@ -13,6 +13,8 @@ const schema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32, "use pelo menos 32 caracteres"),
   // tentativas por minuto e por IP em login, cadastro e refresh
   AUTH_RATE_LIMIT: z.coerce.number().int().positive().default(10),
+  // pasta das fotos de perfil; em produção precisa ser um volume persistente
+  AVATARS_DIR: z.string().min(1).default("data/avatars"),
 });
 
 export const env = schema.parse(process.env);

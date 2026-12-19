@@ -1,4 +1,5 @@
 import type { PublicProfile } from "@stackmap/shared";
+import { Avatar } from "@/components/avatar";
 import { TechCircuit } from "@/components/tech-circuit";
 import { LevelLegend } from "@/components/tech-tile";
 
@@ -14,10 +15,13 @@ export function ProfileView({ profile: p }: { profile: PublicProfile }) {
 
   return (
     <>
-      <div className="grid gap-3">
-        <h1 className="display text-[clamp(2.25rem,6vw,3.75rem)]">{p.name}</h1>
-        <p className="font-mono text-sm text-muted-foreground">stackmap.app/u/{p.slug}</p>
-        {p.bio && <p className="max-w-prose text-lg">{p.bio}</p>}
+      <div className="flex flex-wrap items-center gap-6">
+        <Avatar name={p.name} src={p.avatarUrl} size={112} />
+        <div className="grid min-w-0 flex-1 gap-3">
+          <h1 className="display text-[clamp(2.25rem,6vw,3.75rem)]">{p.name}</h1>
+          <p className="font-mono text-sm text-muted-foreground">stackmap.app/u/{p.slug}</p>
+          {p.bio && <p className="max-w-prose text-lg">{p.bio}</p>}
+        </div>
       </div>
 
       {items.length === 0 ? (

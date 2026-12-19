@@ -4,20 +4,21 @@ import { API_URL } from "./env";
 
 export type ApiResult<T> = { ok: true; status: number; data: T } | { ok: false; status: number; error: ApiError };
 
-type Options = { method?: string; body?: unknown; token?: string; ip?: string | null };
+// `raw` envia bytes como estão (upload de foto); `body` envia JSON
+type Options = { method?: string; body?: unknown; raw?: { bytes: Uint8Array<ArrayBuffer>; type: string }; token?: string; ip?: string | null };
 
 // Cliente da API Nest, só para o servidor. Nunca lança: erro de rede vira { ok: false, status: 503 }.
-export async function apiFetch<T>(path: string, { method = "GET", body, token, ip }: Options = {}): Promise<ApiResult<T>> {
+export async function apiFetch<T>(path: string, { method = "GET", body, raw, token, ip }: Options = {}): Promise<ApiResult<T>> {
   try {
     const res = await fetch(`${API_URL}${path}`, {
       method,
       headers: {
-        ...(body !== undefined ? { "content-type": "application/json" } : {}),
+        ...(raw ? { "content-type": raw.type } : body !== undefined ? { "content-type": "application/json" } : {}),
         ...(token ? { authorization: `Bearer ${token}` } : {}),
         // o rate limit da API é por IP: repassa o do visitante, senão todo mundo vira o IP do Next
         ...(ip ? { "x-forwarded-for": ip } : {}),
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: raw ? raw.bytes : body !== undefined ? JSON.stringify(body) : undefined,
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });

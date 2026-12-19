@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { AuthModule } from "./auth/auth.module.js";
+import { AvatarsModule } from "./avatars/avatars.module.js";
 import { ErrorFilter } from "./common/error.filter.js";
 import { DatabaseModule } from "./database/database.module.js";
 import { HealthController } from "./health/health.controller.js";
@@ -16,6 +17,7 @@ import { UsersModule } from "./users/users.module.js";
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 300 }]),
     DatabaseModule,
     AuthModule,
+    AvatarsModule,
     UsersModule,
     TechnologiesModule,
     MeTechnologiesModule,
