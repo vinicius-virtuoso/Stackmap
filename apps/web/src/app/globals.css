@@ -231,10 +231,121 @@
     transform: translate(-50%, -50%);
   }
 
+  /* Circuito do perfil: um barramento parte do dono, cada categoria é um ramal e as techs dela ficam ligadas em série */
+  .circuit-wrap {
+    --bus: 1.25rem;
+    --indent: 2.25rem;
+  }
+  @media (min-width: 640px) {
+    .circuit-wrap {
+      --bus: 1.75rem;
+      --indent: 3.5rem;
+    }
+  }
+  .circuit-node {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .circuit-badge {
+    display: grid;
+    flex: none;
+    width: calc(var(--bus) * 2);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--c-backend);
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: 0 0 28px -8px var(--c-backend);
+  }
+  .circuit {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .circuit > li {
+    position: relative;
+    padding-left: var(--indent);
+  }
+  /* trecho do barramento; o último termina no meio da linha */
+  .circuit > li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--bus) - 1px);
+    width: 2px;
+    background: var(--line);
+  }
+  .circuit > li:last-child::before { bottom: 50%; }
+  .circuit-label {
+    display: flex;
+    align-items: center;
+    padding-block: 0.6rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .circuit-label::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--bus) - 4px);
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .circuit-row { padding-block: 0.5rem; }
+  /* derivação do barramento até o primeiro chip */
+  .circuit-row::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: var(--bus);
+    width: calc(var(--indent) - var(--bus));
+    height: 2px;
+    margin-top: -1px;
+    background: color-mix(in srgb, var(--c) 45%, var(--line));
+  }
+  .circuit-chips {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .circuit-chips > .chip {
+    flex: 1 1 0;
+    max-width: 9.5rem;
+  }
+  .wire {
+    position: relative;
+    flex: 0 0 1.75rem;
+    height: 2px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--c) 45%, var(--line));
+  }
+  .wire::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 60%;
+    background: linear-gradient(90deg, transparent, var(--c), transparent);
+    transform: translateX(-100%);
+    animation: wire 3s linear infinite;
+    animation-delay: var(--d, 0s);
+  }
+
+  @keyframes wire {
+    to { transform: translateX(170%); }
+  }
   @keyframes run {
     to { stroke-dashoffset: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .board .pulse { animation: none; opacity: 0; }
+    .wire::after { animation: none; opacity: 0; }
   }
 }

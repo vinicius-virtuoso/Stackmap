@@ -1,5 +1,6 @@
 import type { PublicProfile } from "@stackmap/shared";
-import { BOARD_MAX, CircuitBoard, LevelLegend, TechTile, TileGrid } from "@/components/tech-tile";
+import { TechCircuit } from "@/components/tech-circuit";
+import { LevelLegend } from "@/components/tech-tile";
 
 // O perfil como as pessoas o veem. Usado pela página pública e pela pré-visualização do painel,
 // para que as duas nunca fiquem diferentes.
@@ -23,17 +24,7 @@ export function ProfileView({ profile: p }: { profile: PublicProfile }) {
         <p className="border border-dashed p-6 text-center text-muted-foreground">Nenhuma tecnologia no perfil ainda.</p>
       ) : (
         <>
-          {/* até 8 tecnologias cabem na placa; acima disso, vira grade de chips */}
-          {items.length <= BOARD_MAX ? (
-            <div className="hidden sm:block">
-              <CircuitBoard items={items} center={p.slug} hint={`/u/${p.slug}`} />
-            </div>
-          ) : null}
-          <TileGrid large className={items.length <= BOARD_MAX ? "sm:hidden" : ""}>
-            {items.map((t) => (
-              <TechTile key={t.name} {...t} />
-            ))}
-          </TileGrid>
+          <TechCircuit items={items} center={p.slug} />
           <LevelLegend />
         </>
       )}
