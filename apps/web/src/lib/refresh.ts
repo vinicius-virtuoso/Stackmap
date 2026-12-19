@@ -1,5 +1,5 @@
 import type { AuthSession } from "@stackmap/shared";
-import { API_URL } from "./env";
+import { API_URL, apiAuthHeader } from "./env";
 
 export type RefreshResult =
   | { kind: "ok"; session: AuthSession }
@@ -17,7 +17,7 @@ async function callRefresh(refreshToken: string, ip: string | null, doFetch: typ
   try {
     const res = await doFetch(`${API_URL}/auth/refresh`, {
       method: "POST",
-      headers: { "content-type": "application/json", ...(ip ? { "x-forwarded-for": ip } : {}) },
+      headers: { "content-type": "application/json", ...apiAuthHeader(), ...(ip ? { "x-forwarded-for": ip } : {}) },
       body: JSON.stringify({ refreshToken }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),

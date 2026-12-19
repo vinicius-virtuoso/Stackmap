@@ -1,23 +1,18 @@
-import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
 import { BadRequestException, Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import { eq } from "drizzle-orm";
 import sharp from "sharp";
 import { DB, type Db } from "../database/db.js";
-import { users } from "../database/schema.js";
-import { env } from "../env.js";
+import { avatars, users } from "../database/schema.js";
 import { toPublicUser } from "../users/public-user.js";
 
 const SIZE = 256;
 const FORMATS = ["jpeg", "png", "webp"];
-// <id do usuário>-<timestamp>.webp: o timestamp troca o endereço a cada upload, então o cache pode ser eterno
+// <id do usuário>-<timestamp>.webp
 const FILE = /^[0-9a-f-]{36}-\d{10,}\.webp$/;
 const PREFIX = "/avatars/";
 
 @Injectable()
 export class AvatarsService {
-  private readonly dir = resolve(env.AVATARS_DIR);
-
   constructor(@Inject(DB) private readonly db: Db) {}
 
   // Nunca guarda o arquivo enviado: decodifica, recorta em quadrado e regrava em WebP.
@@ -34,47 +29,32 @@ export class AvatarsService {
     }
 
     const name = `${userId}-${Date.now()}.webp`;
-    await mkdir(this.dir, { recursive: true });
-    await writeFile(join(this.dir, name), image);
-
-    const previous = await this.currentUrl(userId);
-    const [user] = await this.db.update(users).set({ avatarUrl: PREFIX + name }).where(eq(users.id, userId)).returning();
-    if (!user) {
-      await this.removeFile(PREFIX + name);
-      throw new UnauthorizedException();
-    }
-    await this.removeFile(previous);
-    return toPublicUser(user);
+    return this.db.transaction(async (tx) => {
+      const [user] = await tx.update(users).set({ avatarUrl: PREFIX + name }).where(eq(users.id, userId)).returning();
+      if (!user) throw new UnauthorizedException();
+      await tx
+        .insert(avatars)
+        .values({ userId, name, data: image })
+        .onConflictDoUpdate({ target: avatars.userId, set: { name, data: image, createdAt: new Date() } });
+      return toPublicUser(user);
+    });
   }
 
   async clear(userId: string) {
-    const previous = await this.currentUrl(userId);
-    await this.db.update(users).set({ avatarUrl: null }).where(eq(users.id, userId));
-    await this.removeFile(previous);
+    await this.db.transaction(async (tx) => {
+      await tx.delete(avatars).where(eq(avatars.userId, userId));
+      await tx.update(users).set({ avatarUrl: null }).where(eq(users.id, userId));
+    });
   }
 
   async read(file: string) {
     if (!FILE.test(file)) throw this.notFound();
-    try {
-      return await readFile(join(this.dir, file));
-    } catch {
-      throw this.notFound();
-    }
+    const [row] = await this.db.select({ data: avatars.data }).from(avatars).where(eq(avatars.name, file)).limit(1);
+    if (!row) throw this.notFound();
+    return row.data;
   }
 
   private notFound() {
     return new NotFoundException({ code: "avatar_not_found", message: "Foto não encontrada" });
-  }
-
-  private async currentUrl(userId: string) {
-    const [row] = await this.db.select({ url: users.avatarUrl }).from(users).where(eq(users.id, userId)).limit(1);
-    return row?.url ?? null;
-  }
-
-  // só apaga arquivos que seguem o nosso padrão: um valor estranho no banco nunca vira caminho
-  private async removeFile(url: string | null | undefined) {
-    if (!url?.startsWith(PREFIX)) return;
-    const name = url.slice(PREFIX.length);
-    if (FILE.test(name)) await unlink(join(this.dir, name)).catch(() => undefined);
   }
 }

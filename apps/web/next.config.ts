@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   // o padrão (1 MB) barraria fotos; a API recusa acima de 2 MB
@@ -17,4 +16,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

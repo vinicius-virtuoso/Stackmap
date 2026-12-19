@@ -1,5 +1,4 @@
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import { sql } from "drizzle-orm";
@@ -13,7 +12,6 @@ export async function createTestApp(): Promise<{ app: INestApplication; db: Db }
     process.env.TEST_DATABASE_URL ?? "postgres://stackmap:stackmap@localhost:5434/stackmap_test";
   process.env.JWT_ACCESS_SECRET ??= "segredo-de-teste-segredo-de-teste-123456";
   process.env.AUTH_RATE_LIMIT = "1000";
-  process.env.AVATARS_DIR ??= join(tmpdir(), "stackmap-test-avatars");
 
   // os testes apagam tabelas: nunca rodar contra um banco que não seja de teste
   if (!new URL(process.env.DATABASE_URL).pathname.endsWith("_test")) {

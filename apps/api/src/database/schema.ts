@@ -1,5 +1,7 @@
 import { categories, levels } from "@stackmap/shared";
-import { boolean, integer, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
+import { boolean, customType, integer, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
 
 export const levelEnum = pgEnum("level", levels);
 export const categoryEnum = pgEnum("category", categories);
@@ -15,6 +17,15 @@ export const users = pgTable("users", {
   bio: text("bio").notNull().default(""),
   avatarUrl: text("avatar_url"),
   isPublic: boolean("is_public").notNull().default(true),
+  createdAt: createdAt(),
+});
+
+// Foto de perfil (WebP 256x256, ~10 KB) no próprio banco: hospedagem gratuita não tem disco persistente.
+// Uma por pessoa; o nome leva um timestamp, então cada troca muda o endereço e o cache pode ser eterno.
+export const avatars = pgTable("avatars", {
+  userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull().unique(),
+  data: bytea("data").notNull(),
   createdAt: createdAt(),
 });
 

@@ -1,0 +1,20 @@
+# Blueprint da Render: a API (Nest). Web na Vercel, banco no Neon (veja deploy/README-gratis.md).
+services:
+  - type: web
+    name: stackmap-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    # aplica as migrações a cada subida e só então inicia a API
+    dockerCommand: sh -c "node dist/database/migrate.js && node dist/main.js"
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # string de conexão do Neon (peça ao criar o Blueprint)
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: BFF_SECRET
+        generateValue: true # copie este valor para a Vercel (variável BFF_SECRET)
+      - key: TRUST_PROXY_HOPS
+        value: "2" # o balanceador da Render soma um salto entre o BFF e a API

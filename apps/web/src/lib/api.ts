@@ -1,6 +1,6 @@
 import "server-only";
 import type { ApiError } from "@stackmap/shared";
-import { API_URL } from "./env";
+import { API_URL, apiAuthHeader } from "./env";
 
 export type ApiResult<T> = { ok: true; status: number; data: T } | { ok: false; status: number; error: ApiError };
 
@@ -13,6 +13,7 @@ export async function apiFetch<T>(path: string, { method = "GET", body, raw, tok
     const res = await fetch(`${API_URL}${path}`, {
       method,
       headers: {
+        ...apiAuthHeader(),
         ...(raw ? { "content-type": raw.type } : body !== undefined ? { "content-type": "application/json" } : {}),
         ...(token ? { authorization: `Bearer ${token}` } : {}),
         // o rate limit da API é por IP: repassa o do visitante, senão todo mundo vira o IP do Next

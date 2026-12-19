@@ -7,8 +7,8 @@ import { env } from "./env.js";
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  // a API só recebe chamadas do BFF (1 salto): confiar no X-Forwarded-For dele para o rate limit por IP
-  app.set("trust proxy", 1);
+  // a API só recebe chamadas do BFF (protegidas pelo BFF_SECRET): confiar no X-Forwarded-For dele para o rate limit por IP
+  app.set("trust proxy", env.TRUST_PROXY_HOPS);
   app.use(helmet());
   app.enableShutdownHooks();
   await app.listen(env.PORT);

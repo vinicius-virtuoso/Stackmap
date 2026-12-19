@@ -8,3 +8,4 @@ dist
 apps/web/.taste-skill/
 
 apps/api/data/
+shard-dist/
