@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/auth/auth-shell";
 import { ProfileForm } from "@/components/dashboard/profile-form";
 import { TechsPanel } from "@/components/dashboard/techs-panel";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { logoutAction } from "@/lib/auth-actions";
 import { requireUser } from "@/lib/session";
 
@@ -46,6 +47,14 @@ async function Welcome() {
         <p className="font-mono text-lg">
           stackmap.app/u/<span className="text-primary">{user.slug}</span>
         </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/dashboard/preview" className={buttonVariants({ variant: "outline", className: "max-sm:h-11" })}>
+            Pré-visualizar perfil
+          </Link>
+          <span className="text-sm text-muted-foreground">
+            {user.isPublic ? "Perfil público" : "Perfil privado: só você vê"}
+          </span>
+        </div>
       </section>
       <section aria-labelledby="perfil-h" className="grid gap-4">
         <h2 id="perfil-h" className="display text-2xl">
