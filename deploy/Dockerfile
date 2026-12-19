@@ -35,4 +35,5 @@ ENV NODE_ENV=production
 WORKDIR /app/apps/api
 USER node
 EXPOSE 3001
-CMD ["node", "dist/main.js"]
+# aplica as migrações a cada subida e só então inicia a API (assim o painel da Render não precisa de comando próprio)
+CMD ["sh", "-c", "node dist/database/migrate.js && node dist/main.js"]
