@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+.git
+.github
+.env
+.env.*
+apps/web/.taste-skill
+apps/api/data

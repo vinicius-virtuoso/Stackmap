@@ -1,0 +1,77 @@
+# Produção (e teste local da produção). Uso:
+#   docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+# Só o Nginx publica portas; banco, API e web ficam na rede interna.
+# nome próprio: com "stackmap" os volumes colidiriam com os do docker-compose.yml de desenvolvimento
+name: stackmap-prod
+
+x-api-env: &api-env
+  DATABASE_URL: postgres://stackmap:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD em .env.prod}@db:5432/stackmap
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?defina JWT_ACCESS_SECRET em .env.prod}
+  AVATARS_DIR: /data/avatars
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: stackmap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: stackmap
+    volumes: [db_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stackmap"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # roda e termina: migrações + catálogo de tecnologias
+  migrate:
+    build: { context: ., dockerfile: deploy/Dockerfile, target: api }
+    image: stackmap-api
+    command: ["node", "dist/database/migrate.js"]
+    environment: *api-env
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    image: stackmap-api
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      PORT: "3001"
+    volumes: [avatars:/data/avatars]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  web:
+    build: { context: ., dockerfile: deploy/Dockerfile, target: web }
+    image: stackmap-web
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:3001
+    depends_on:
+      api: { condition: service_healthy }
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      # nginx.http.conf (teste, sem HTTPS) ou nginx.tls.conf (produção com domínio)
+      - ${NGINX_TEMPLATE:-./deploy/nginx.http.conf}:/etc/nginx/templates/default.conf.template:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on: [web]
+
+volumes:
+  db_data:
+  avatars:
