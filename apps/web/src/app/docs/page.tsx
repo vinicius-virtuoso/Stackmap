@@ -1,6 +1,7 @@
 import { categories, levels } from "@stackmap/shared";
 import Link from "next/link";
 import { Logo } from "@/components/auth/auth-shell";
+import { DashboardLink, SessionSwitch } from "@/components/session-switch";
 
 export const metadata = { title: "API pública · Stackmap", description: "Leia o catálogo de tecnologias e perfis públicos do Stackmap em JSON." };
 
@@ -67,9 +68,14 @@ export default function DocsPage() {
       <header className="border-b bg-background">
         <div className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between px-6">
           <Logo />
-          <Link href="/cadastro" className="text-sm text-primary underline-offset-4 hover:underline">
-            Criar conta
-          </Link>
+          <SessionSwitch
+            guest={
+              <Link href="/cadastro" className="text-sm text-primary underline-offset-4 hover:underline">
+                Criar conta
+              </Link>
+            }
+            member={<DashboardLink plain className="text-sm text-primary underline-offset-4 hover:underline" />}
+          />
         </div>
       </header>
       <main className="mx-auto grid w-full max-w-4xl flex-1 gap-12 p-6 py-12">

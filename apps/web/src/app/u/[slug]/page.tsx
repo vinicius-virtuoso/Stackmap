@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Logo } from "@/components/auth/auth-shell";
 import { ProfileView } from "@/components/profile-view";
+import { DashboardLink, SessionSwitch } from "@/components/session-switch";
 import { apiFetch } from "@/lib/api";
 
 export const metadata = { title: "Perfil · Stackmap" };
@@ -14,9 +15,14 @@ export default function ProfilePage({ params }: { params: Promise<{ slug: string
       <header className="border-b">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6">
           <Logo />
-          <Link href="/cadastro" className="text-sm underline underline-offset-4">
-            Criar meu perfil
-          </Link>
+          <SessionSwitch
+            guest={
+              <Link href="/cadastro" className="text-sm underline underline-offset-4">
+                Criar meu perfil
+              </Link>
+            }
+            member={<DashboardLink plain className="text-sm underline underline-offset-4" />}
+          />
         </div>
       </header>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 p-6 py-12">
