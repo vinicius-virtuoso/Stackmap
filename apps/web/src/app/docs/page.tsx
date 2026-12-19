@@ -74,7 +74,7 @@ export default function DocsPage() {
       </header>
       <main className="mx-auto grid w-full max-w-4xl flex-1 gap-12 p-6 py-12">
         <div className="grid gap-3">
-          <h1 className="text-4xl font-medium tracking-tight">API pública</h1>
+          <h1 className="display text-4xl">API pública</h1>
           <p className="max-w-prose text-muted-foreground">
             Leitura do catálogo e dos perfis públicos em JSON. Não precisa de chave nem de login, e o e-mail das pessoas nunca aparece.
           </p>
@@ -82,7 +82,7 @@ export default function DocsPage() {
         </div>
 
         <section aria-labelledby="geral-h" className="grid gap-3">
-          <h2 id="geral-h" className="text-2xl font-medium tracking-tight">
+          <h2 id="geral-h" className="text-2xl font-bold tracking-tight">
             Regras gerais
           </h2>
           <ul className="grid gap-1 text-sm">
@@ -98,7 +98,7 @@ export default function DocsPage() {
 
         {endpoints.map((e) => (
           <section key={e.id} id={e.id} aria-labelledby={`${e.id}-h`} className="grid gap-4">
-            <h2 id={`${e.id}-h`} className="text-2xl font-medium tracking-tight">
+            <h2 id={`${e.id}-h`} className="text-2xl font-bold tracking-tight">
               <span className="mr-3 bg-secondary px-2 py-0.5 font-mono text-sm">GET</span>
               <span className="font-mono">{e.path}</span>
             </h2>

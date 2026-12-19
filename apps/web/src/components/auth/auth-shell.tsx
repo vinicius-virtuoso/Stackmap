@@ -1,52 +1,46 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { TechTile, TileGrid } from "@/components/tech-tile";
 
-const LEVELS = [
-  { name: "TypeScript", on: 4 },
-  { name: "React", on: 3 },
-  { name: "PostgreSQL", on: 2 },
-  { name: "Redis", on: 1 },
-];
-
+// Marca: quatro blocos, três cheios e um tracejado (o que ainda se está aprendendo)
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-2 text-lg font-medium tracking-tight ${className}`}>
-      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M6 26a10 10 0 0 1 20 0" fill="none" stroke="currentColor" strokeWidth="5" />
+    <Link href="/" className={`inline-flex items-center gap-2.5 text-lg tracking-tight ${className}`}>
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="9" height="9" rx="2" fill="#ff8a6b" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="12" y="1" width="9" height="9" rx="2" fill="#7fa8ff" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="1" y="12" width="9" height="9" rx="2" fill="#ffc94d" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="12" y="12" width="9" height="9" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2" />
       </svg>
-      Stackmap
+      <span className="display text-xl">Stackmap</span>
     </Link>
   );
 }
 
-// Moldura das telas de entrar e criar conta: painel escuro com o produto, formulário ao lado
+// Moldura das telas de entrar e criar conta: um perfil de exemplo ao lado do formulário
 export function AuthShell({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
   return (
     <main className="grid flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="hidden flex-col justify-between bg-[#0b0c0e] p-12 text-[#eef0f3] lg:flex">
+      <aside className="hidden flex-col justify-between gap-10 border-r bg-secondary p-12 lg:flex">
         <Logo />
         <div className="grid gap-8">
-          <p className="max-w-sm text-4xl font-medium leading-[1.05] tracking-tight">Seu stack, num link só seu.</p>
-          <ul className="grid max-w-sm gap-2" aria-label="Exemplo de perfil">
-            {LEVELS.map((t) => (
-              <li key={t.name} className="flex items-center justify-between bg-[#17181a] px-4 py-3 text-sm">
-                {t.name}
-                <span className="grid grid-cols-4 gap-1" aria-hidden="true">
-                  {[1, 2, 3, 4].map((n) => (
-                    <i key={n} className={`block h-1.5 w-4 ${n <= t.on ? "bg-[#eef0f3]" : "bg-white/15"}`} />
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <p className="display max-w-sm text-5xl">Seu stack num link só seu.</p>
+          <TileGrid intro className="max-w-md">
+            <TechTile name="TypeScript" category="frontend" level="advanced" years={4} index={0} />
+            <TechTile name="React" category="frontend" level="advanced" years={3} index={1} />
+            <TechTile name="NestJS" category="backend" level="intermediate" years={1} index={2} />
+            <TechTile name="PostgreSQL" category="database" level="intermediate" years={2} index={3} />
+            <TechTile name="Docker" category="devops" level="basic" index={4} />
+            <TechTile name="Redis" category="database" level="learning" index={5} />
+          </TileGrid>
         </div>
-        <p className="font-mono text-xs text-[#8e8f92]">54 tecnologias · 4 níveis · /u/seu-nome</p>
+        <p className="font-mono text-sm text-muted-foreground">stackmap.app/u/seu-nome</p>
       </aside>
       <section className="flex items-center justify-center p-6 sm:p-12">
         <div className="grid w-full max-w-sm gap-8">
           <Logo className="lg:hidden" />
           <header className="grid gap-2">
-            <h1 className="text-3xl font-medium tracking-tight">{title}</h1>
+            <h1 className="display text-4xl">{title}</h1>
             <p className="text-muted-foreground">{lead}</p>
           </header>
           {children}

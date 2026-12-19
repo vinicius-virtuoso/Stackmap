@@ -1,5 +1,6 @@
 import type { Technology, UserTech } from "@stackmap/shared";
 import { apiFetch } from "@/lib/api";
+import { LevelLegend, TechTile, TileGrid } from "@/components/tech-tile";
 import { requireToken } from "@/lib/session";
 import { AddTechForm } from "./add-tech-form";
 import { TechRow } from "./tech-row";
@@ -19,7 +20,7 @@ export async function TechsPanel() {
   return (
     <section aria-labelledby="techs-h" className="grid gap-6">
       <div className="grid gap-1">
-        <h2 id="techs-h" className="text-2xl font-medium tracking-tight">
+        <h2 id="techs-h" className="text-2xl font-bold tracking-tight">
           Tecnologias do perfil
         </h2>
         <p className="text-muted-foreground">Elas aparecem no seu perfil público, na ordem abaixo.</p>
@@ -28,6 +29,18 @@ export async function TechsPanel() {
       <div className="border bg-card p-4">
         <AddTechForm available={available} />
       </div>
+
+      {mine.data.length > 0 && (
+        <div className="grid gap-3">
+          <p className="text-sm text-muted-foreground">Assim o seu perfil aparece:</p>
+          <TileGrid>
+            {mine.data.map((t, i) => (
+              <TechTile key={t.id} name={t.technology.name} category={t.technology.category} level={t.level} years={t.yearsExperience} index={i} />
+            ))}
+          </TileGrid>
+          <LevelLegend />
+        </div>
+      )}
 
       {mine.data.length === 0 ? (
         <p className="border border-dashed p-6 text-center text-muted-foreground">

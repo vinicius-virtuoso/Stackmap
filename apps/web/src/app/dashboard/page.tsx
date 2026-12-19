@@ -37,7 +37,7 @@ async function Welcome() {
   return (
     <>
       <div className="grid gap-2">
-        <h1 className="text-4xl font-medium tracking-tight">Olá, {user.name}</h1>
+        <h1 className="display text-4xl">Olá, {user.name}</h1>
       </div>
       <section aria-labelledby="link-h" className="grid gap-3 border bg-card p-6">
         <h2 id="link-h" className="text-sm text-muted-foreground">
@@ -48,7 +48,7 @@ async function Welcome() {
         </p>
       </section>
       <section aria-labelledby="perfil-h" className="grid gap-4">
-        <h2 id="perfil-h" className="text-2xl font-medium tracking-tight">
+        <h2 id="perfil-h" className="text-2xl font-bold tracking-tight">
           Dados do perfil
         </h2>
         <ProfileForm user={user} />
