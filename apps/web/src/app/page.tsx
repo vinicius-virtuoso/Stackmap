@@ -2,6 +2,7 @@ import { type Category, type Level, categories } from "@stackmap/shared";
 import Link from "next/link";
 import { Logo } from "@/components/auth/auth-shell";
 import { CircuitBoard, LevelLegend, TechTile, TileGrid } from "@/components/tech-tile";
+import { DashboardLink, SessionSwitch } from "@/components/session-switch";
 import { buttonVariants } from "@/components/ui/button";
 import { categoryLabel } from "@/lib/labels";
 
@@ -30,12 +31,19 @@ export default function Home() {
           <Link href="/docs" className="hidden px-2 py-3 hover:text-foreground sm:inline">
             API
           </Link>
-          <Link href="/login" className="px-2 py-3 hover:text-foreground">
-            Entrar
-          </Link>
-          <Link href="/cadastro" className={buttonVariants({ size: "lg" })}>
-            Criar conta
-          </Link>
+          <SessionSwitch
+            guest={
+              <>
+                <Link href="/login" className="px-2 py-3 hover:text-foreground">
+                  Entrar
+                </Link>
+                <Link href="/cadastro" className={buttonVariants({ size: "lg" })}>
+                  Criar conta
+                </Link>
+              </>
+            }
+            member={<DashboardLink />}
+          />
         </nav>
       </header>
 
@@ -49,9 +57,14 @@ export default function Home() {
               Cada tecnologia é um chip na sua placa: a categoria na cor, o nível no sinal. Um endereço público para mostrar tudo.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <Link href="/cadastro" className={buttonVariants({ size: "lg", className: cta })}>
-                Criar meu perfil
-              </Link>
+              <SessionSwitch
+                guest={
+                  <Link href="/cadastro" className={buttonVariants({ size: "lg", className: cta })}>
+                    Criar meu perfil
+                  </Link>
+                }
+                member={<DashboardLink className={cta} />}
+              />
               <Link href="/docs" className={buttonVariants({ size: "lg", variant: "outline", className: cta })}>
                 Ver a API
               </Link>
@@ -137,9 +150,14 @@ export default function Home() {
             <h2 id="fim-h" className="display max-w-xl text-[clamp(2rem,5vw,3.5rem)]">
               Monte o seu perfil em um minuto.
             </h2>
-            <Link href="/cadastro" className={buttonVariants({ size: "lg", className: cta })}>
-              Criar conta
-            </Link>
+            <SessionSwitch
+              guest={
+                <Link href="/cadastro" className={buttonVariants({ size: "lg", className: cta })}>
+                  Criar conta
+                </Link>
+              }
+              member={<DashboardLink className={cta} />}
+            />
           </div>
         </section>
       </main>
@@ -150,12 +168,19 @@ export default function Home() {
           <Link href="/docs" className="hover:text-foreground">
             API pública
           </Link>
-          <Link href="/login" className="hover:text-foreground">
-            Entrar
-          </Link>
-          <Link href="/cadastro" className="hover:text-foreground">
-            Criar conta
-          </Link>
+          <SessionSwitch
+            guest={
+              <>
+                <Link href="/login" className="hover:text-foreground">
+                  Entrar
+                </Link>
+                <Link href="/cadastro" className="hover:text-foreground">
+                  Criar conta
+                </Link>
+              </>
+            }
+            member={<DashboardLink plain className="hover:text-foreground" />}
+          />
         </nav>
       </footer>
     </>
