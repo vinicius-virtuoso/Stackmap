@@ -72,15 +72,21 @@ require("next/dist/bin/next");
 JS
 shardcloud "Stackmap Web" 768 "${WEB_SUBDOMAIN:-}" "$OUT/web"
 
-# ---- ZIPs (o painel aceita ZIP ou RAR)
+# ---- ZIPs (o painel aceita ZIP ou RAR): um por aplicação e um com tudo, para entregar ao Shard AI de uma vez
+cp deploy/shard/LEIAME.txt "$OUT/LEIAME.txt"
 python3 - <<'PY'
 import os, zipfile
+def add(z, root, prefix=""):
+    for folder, _, files in os.walk(root):
+        for f in files:
+            path = os.path.join(folder, f)
+            z.write(path, os.path.join(prefix, os.path.relpath(path, root)))
 for name in ("api", "web"):
-    root = os.path.join("shard-dist", name)
     with zipfile.ZipFile(f"shard-dist/stackmap-{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for folder, _, files in os.walk(root):
-            for f in files:
-                path = os.path.join(folder, f)
-                z.write(path, os.path.relpath(path, root))
+        add(z, os.path.join("shard-dist", name))
+with zipfile.ZipFile("shard-dist/stackmap-completo.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    z.write("shard-dist/LEIAME.txt", "LEIAME.txt")
+    for name in ("api", "web"):
+        add(z, os.path.join("shard-dist", name), name)
 PY
 ls -lh "$OUT"/*.zip
