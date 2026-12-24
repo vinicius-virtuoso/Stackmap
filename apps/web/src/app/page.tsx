@@ -165,7 +165,10 @@ export default function Home() {
 
       <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm">
         <Logo />
-        <nav aria-label="Rodapé" className="flex gap-5 text-muted-foreground">
+        <nav aria-label="Rodapé" className="flex flex-wrap gap-5 text-muted-foreground">
+          <a href="https://viniciusvirtuoso.com" className="hover:text-foreground">
+            Feito por Vinicius Virtuoso
+          </a>
           <Link href="/docs" className="hover:text-foreground">
             API pública
           </Link>
