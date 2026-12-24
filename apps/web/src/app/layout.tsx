@@ -8,7 +8,8 @@ const sans = IBM_Plex_Sans({ variable: "--font-plex-sans", weight: ["400", "500"
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", weight: ["400", "500"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Stackmap",
+  metadataBase: new URL('https://stackmap.viniciusvirtuoso.com'),
+  title: "Stackmap · Seu stack num único perfil",
   description: "Seu stack ligado num único perfil: um chip por tecnologia, com a categoria na cor e o nível no sinal.",
 };
 
